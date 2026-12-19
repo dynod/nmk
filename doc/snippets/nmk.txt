@@ -22,11 +22,11 @@ logging options:
   --log-prefix PREFIX   prefix for all log messages
 
 root folder options:
-  -r R, --root R        root folder (default: virtual env parent)
+  -r, --root R          root folder (default: virtual env parent)
   --no-cache            clear cache before resolving references
 
 project options:
-  -p P, --project P     project file (default: nmk.yml)
+  -p, --project P       project file (default: nmk.yml)
 
 config options:
   --config JSON|K=V     contribute or override config item(s)

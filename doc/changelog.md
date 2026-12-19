@@ -8,19 +8,33 @@ Only interface and important behavior changes are listed here.
 The fully detailed changelog is also available on [Github](https://github.com/dynod/nmk/releases)
 ```
 
-## Release 1.5
+---
 
-### 1.5.0
+## Release 2.0
+
+### Supported python versions
+
+- Added support for <font color="green">Python 3.15</font>
+
+### Breaking changes
+
+- Removed support for <font color="red">Python 3.10</font>
+
+---
+
+## Release 1.5
 
 - Change documentation theme
 
-## Release 1.4
+---
 
-### 1.4.0
+## Release 1.4
 
 - API changes to prepare **buildenv** version 2 "environment backend" support:
   - compatibility layer in **`nmk.envbackend`** for both **buildenv** versions 1 and 2 support
   - deprecation of **`nmk.model.model.NmkModel.pip_args`** and **`nmk.utils.run_pip`**
+
+---
 
 ## Release 1.3
 
@@ -32,11 +46,15 @@ The fully detailed changelog is also available on [Github](https://github.com/dy
 
 - Changed default value for **`--log-file`** option (see {ref}`Logs file<parser-log-file>`)
 
+---
+
 ## Release 1.2
 
 ### 1.2.0
 
 - New **`--log-prefix`** option (see {ref}`Logs prefix<parser-log-prefix>`)
+
+---
 
 ## Release 1.1
 
