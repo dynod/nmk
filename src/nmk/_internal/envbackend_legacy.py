@@ -3,8 +3,6 @@ import logging
 import sys
 from pathlib import Path
 
-from buildenv.loader import BuildEnvLoader
-
 from nmk.utils import run_pip
 
 
@@ -37,8 +35,8 @@ class EnvBackend:
 
     @property
     def _pip_args(self) -> str:
-        # Pip install args loaded from legacy buildenv configuration
-        return BuildEnvLoader(self._project_path).pip_args if self._project_path is not None else ""
+        # Pip install args (deprecated)
+        return ""
 
     @property
     def project_path(self) -> Path:
