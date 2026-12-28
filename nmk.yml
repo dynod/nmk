@@ -22,16 +22,11 @@ config:
     - buildenv
 
   # Extra project data
+  projectDescription: Next-gen make-like build system
   pythonProjectFileItems:
     project:
-      description: Next-gen make-like build system
       scripts:
         nmk: nmk.__main__:main
-    tool:
-      coverage:
-        run:
-          omit:
-            - src/nmk/_internal/envbackend_legacy.py
 
   # Command snippet
   _docSnippets:

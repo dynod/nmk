@@ -115,10 +115,8 @@ class TestRefs(NmkTester):
 
     def test_pip_install(self, monkeypatch: MonkeyPatch):
         # Test a pip ref with a (faked) mutable backend
-        try:
-            from buildenv.backends._uv import UvxBackend as EnvBackend
-        except ImportError:
-            from nmk._internal.envbackend_legacy import EnvBackend
+        from buildenv.backends._uv import UvxBackend as EnvBackend
+
         monkeypatch.setattr(EnvBackend, "is_mutable", lambda slf: True)  # pyright: ignore[reportUnknownLambdaType, reportUnknownArgumentType]
         monkeypatch.setattr(EnvBackend, "_delegate_add_packages", lambda slf, packages: None)  # pyright: ignore[reportUnknownLambdaType, reportUnknownArgumentType]
         self.nmk(
@@ -126,10 +124,7 @@ class TestRefs(NmkTester):
             expected_error="While loading pip://definitely-unknown-package>=1.2!inside/unknown.yml: Can't find module 'definitely_unknown_package' even after having installed 'definitely-unknown-package>=1.2' package",
         )
 
-    def test_pip_ref_not_mutable(self, monkeypatch: MonkeyPatch):
-        # Test a pip ref with a (faked) non-mutable backend
-        from nmk._internal.envbackend_legacy import EnvBackend
-
-        monkeypatch.setattr(EnvBackend, "is_mutable", lambda slf: False)  # pyright: ignore[reportUnknownLambdaType, reportUnknownArgumentType]
+    def test_pip_ref_not_mutable(self):
+        # Test a pip ref with a non-mutable backend
         self.nmk("pip://foo!bar.yml")
         self.check_logs("Can't install plugins in this environment; just adding foo to requirements and skip reference for now.")

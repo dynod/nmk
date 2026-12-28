@@ -1,6 +1,5 @@
 import os
 import subprocess
-import sys
 from pathlib import Path
 from typing import Any
 
@@ -32,21 +31,6 @@ def run_with_logs(args: list[str], logger: NmkLogWrapper = NmkLogger, check: boo
         f"command returned {cp.returncode}" + (f"\n{cp.stdout}" if len(cp.stdout) else "") + (f"\n{cp.stderr}" if len(cp.stderr) else "")
     )
     return cp
-
-
-def run_pip(args: list[str], logger: NmkLogWrapper = NmkLogger, extra_args: str = "") -> str:  # pragma: no cover
-    """
-    Execute pip command, with logging
-
-    :param args: pip command arguments
-    :param logger: logger instance
-    :param extra_args: extra arguments (split on spaces and passed to pip command)
-    :return: executed pip command stdout
-    :deprecated: This function will be deprecated as soon as buildenv 2.0 is rolled out
-    """
-    logger.debug("nmk plugin developers: the nmk.utils.run_pip utility will be deprecated as soon as buildenv 2.0 is rolled out")
-    all_args = [sys.executable, "-m", "pip"] + args + list(filter(lambda x: len(x) > 0, extra_args.strip(" ").split(" ")))
-    return run_with_logs(all_args, logger).stdout
 
 
 def is_windows() -> bool:

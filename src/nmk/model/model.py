@@ -113,13 +113,6 @@ class NmkModel:
     tasks_config: dict[str, NmkConfig] = field(default_factory=dict[str, NmkConfig])
     """Inner tasks config dict"""
 
-    pip_args: str = ""
-    """
-    pip command extra args
-
-    :deprecated: This field is deprecated and is only set when used with the legacy EnvBackend.
-    """
-
     overridden_refs: dict[str, Path] = field(default_factory=dict[str, Path])
     """Dict of overridden references"""
 
