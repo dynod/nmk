@@ -46,15 +46,16 @@ jobs:
             - name: Build and tests
               id: build_n_tests
               shell: bash
-              run: ./buildenv.sh run nmk tests
+              run: uv run nmk tests
               continue-on-error: true
             - name: Archive build output
               uses: actions/upload-artifact@v6.0.0
               with:
-                  name: Output-${{ matrix.os }}-${{ matrix.version }}
+                  name: nmk-output-${{ matrix.os }}-${{ matrix.version }}
+                  include-hidden-files: true
                   path: |
                     .nmk/nmk.log*
-                    out/
+                    out
             - name: Build Failed!
               if: steps.build_n_tests.outcome == 'failure'
               uses: actions/github-script@v8.0.0
@@ -65,13 +66,13 @@ jobs:
             # Package
             - name: Package
               shell: bash
-              run: ./buildenv.sh run nmk package
+              run: uv run nmk package
             - name: Archive artifacts
               uses: actions/upload-artifact@v6.0.0
               with:
-                  name: Artifacts-${{ matrix.os }}-${{ matrix.version }}
+                  name: nmk-artifacts-${{ matrix.os }}-${{ matrix.version }}
                   path: |
-                    out/artifacts/
+                    out/artifacts
 
 
             - name: Upload coverage information
@@ -105,7 +106,7 @@ jobs:
             - name: Set up Python
               run: uv python install 3.11 --default
             - name: Build
-              run: ./buildenv.sh run nmk package
+              run: uv run nmk package
 
             - name: Publish package on pypi.org
               uses: pypa/gh-action-pypi-publish@v1.14.3

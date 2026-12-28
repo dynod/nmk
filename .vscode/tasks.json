@@ -3,9 +3,36 @@
     "version": "2.0.0",
     "tasks": [
         {
+            "label": "nmk setup",
+            "type": "process",
+            "command": "uv",
+            "args": [
+                "run",
+                "nmk",
+                "setup"
+            ],
+            "group": "build",
+            "runOptions": {
+                "runOn": "default"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": false,
+                "clear": false
+            }
+        },
+        {
             "label": "nmk build",
-            "type": "shell",
-            "command": "nmk build",
+            "type": "process",
+            "command": "uv",
+            "args": [
+                "run",
+                "nmk",
+                "build"
+            ],
             "group": {
                 "kind": "build",
                 "isDefault": true
@@ -24,8 +51,13 @@
         },
         {
             "label": "nmk clean",
-            "type": "shell",
-            "command": "nmk clean",
+            "type": "process",
+            "command": "uv",
+            "args": [
+                "run",
+                "nmk",
+                "clean"
+            ],
             "group": "build",
             "runOptions": {
                 "runOn": "default"
@@ -41,8 +73,13 @@
         },
         {
             "label": "nmk tests",
-            "type": "shell",
-            "command": "nmk tests",
+            "type": "process",
+            "command": "uv",
+            "args": [
+                "run",
+                "nmk",
+                "tests"
+            ],
             "group": {
                 "kind": "test",
                 "isDefault": true
@@ -60,12 +97,17 @@
             }
         },
         {
-            "label": "setup",
-            "type": "shell",
-            "command": "nmk setup",
+            "label": "nmk package",
+            "type": "process",
+            "command": "uv",
+            "args": [
+                "run",
+                "nmk",
+                "package"
+            ],
             "group": "build",
             "runOptions": {
-                "runOn": "folderOpen"
+                "runOn": "default"
             },
             "presentation": {
                 "echo": true,

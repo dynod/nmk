@@ -34,37 +34,43 @@
     "[yaml]": {
         "editor.defaultFormatter": "esbenp.prettier-vscode"
     },
-    "task.allowAutomaticTasks": "on",
-    "terminal.integrated.defaultProfile.windows": "Git Bash",
+    "terminal.integrated.defaultProfile.linux": "bash (buildenv)",
     "terminal.integrated.profiles.linux": {
-        "bash": {
+        "bash (buildenv)": {
+            "path": "bash",
             "args": [
                 "./buildenv.sh",
                 "shell"
-            ]
+            ],
+            "overrideName": true
         }
     },
+    "terminal.integrated.defaultProfile.windows": "Git Bash (buildenv)",
     "terminal.integrated.profiles.windows": {
-        "Git Bash": {
+        "Git Bash (buildenv)": {
+            "source": "Git Bash",
             "args": [
                 "./buildenv.sh",
                 "shell"
-            ]
+            ],
+            "overrideName": true
         },
-        "Command Prompt": {
+        "Command Prompt (buildenv)": {
+            "path": "cmd.exe",
             "args": [
                 "/c",
                 "buildenv.cmd",
                 "shell",
                 "--shell",
                 "cmd"
-            ]
+            ],
+            "overrideName": true
         }
     },
     "python.terminal.activateEnvironment": false,
     "cSpell.allowCompoundWords": true,
-    "cSpell.enableFiletypes": [
-        "yaml",
-        "python"
-    ]
+    "cSpell.enabledFileTypes": {
+        "yaml": true,
+        "python": true
+    }
 }
