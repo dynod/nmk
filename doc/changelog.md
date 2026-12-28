@@ -1,4 +1,4 @@
-# Changelog
+# 📝 Changelog
 
 Here are listed all the meaningfull changes done on **`nmk`** since version 1.0
 
@@ -19,6 +19,8 @@ The fully detailed changelog is also available on [Github](https://github.com/dy
 ### Breaking changes
 
 - Removed support for <font color="red">Python 3.10</font>
+- Removed support for **buildenv** version 1 environment backend
+- Removed deprecated **`nmk.model.model.NmkModel.pip_args`** and **`nmk.utils.run_pip`** APIs
 
 ---
 

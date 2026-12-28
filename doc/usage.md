@@ -1,4 +1,4 @@
-# Usage
+# 🚀 Usage
 
 This page describes basic **`nmk`** usage and the supported command line options.
 
