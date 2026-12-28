@@ -4,7 +4,7 @@
     "configurations": [
         {
             "name": "Debug Python Tests",
-            "type": "python",
+            "type": "debugpy",
             "request": "launch",
             "justMyCode": false,
             "purpose": [
